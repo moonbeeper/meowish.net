@@ -1,0 +1,32 @@
+@font-face {
+    font-family: "Paper Mono";
+    // it isnt "normal", its plainly normal (heh)
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("fonts/PaperMono.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Rosario";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300 700;
+    src: url("fonts/Rosario.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Rosario";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 300 700;
+    src: url("fonts/RosarioItalic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Quicksand";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300 700;
+    src: url("fonts/Quicksand.woff2") format("woff2");
+}

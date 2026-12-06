@@ -1,0 +1,6 @@
+.section--title {
+    font-size: var(--text-larger);
+    padding-block-end: calc(var(--spacing) * 2);
+    border-block-end: 2px dashed var(--color-iron-lighter);
+    line-height: 1.2;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>MyBlog</title>
+        <link rel="stylesheet"
+              href="{{ get_url(path='root.css', trailing_slash=false) | safe }}" />
+
+        {% include "partials/fonts.html" %}
+    </head>
+
+    <body>
+        {% block header %}
+            {{ <header /> }}
+        {% endblock header %}
+        <main id="main" class="content layout">
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </body>
+</html>

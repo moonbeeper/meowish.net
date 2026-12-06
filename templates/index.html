@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="section--title">latest posts</h2>
+
+    {% set section = get_section(path = "blog/_index.md") %}
+    <!--{{ section }}-->
+    {% for page in section.pages %}
+        {% if loop.index >= 5 %}
+            {% break %}
+        {% endif %}
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    {% endfor %}
+
+
+    <!--<h1 class="title">
+  This is my blog made with Zola.
+</h1>
+<p><a href="{{ get_url(path='@/blog/_index.md') }}">Posts</a>.</p>-->
+{% endblock content %}
