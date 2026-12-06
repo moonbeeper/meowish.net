@@ -1,0 +1,42 @@
+{% component tag(name: string, colors: array) %}
+    {% set colors_len = colors | length %}
+    {% set hash = get_hash(literal = name, sha_type = 256, base64 = false) %}
+    {% set idx = (hash[:16] | int(base=16)) % colors_len %}
+    <!--{{ idx }}-->
+    <a class="tag color-{{ colors[idx] }}">{{ name }}</a>
+{% endcomponent tag %}
+
+{% component post(@post_element, colors: array) %}
+    <section class="post-card">
+        <h2 class="title">
+            <a href="{{ post_element.permalink | safe }}">{{ post_element.title }}</a>
+        </h2>
+        <div class="meta">
+            <!--when-->
+            <span class="item">posted {{ post_element.date }}</span>
+
+            <!--read time-->
+            <span class="item">{{ post_element.reading_time }} minute read</span>
+
+            <!--project-->
+            {% if post_element.taxonomies.projects and post_element.taxonomies.projects | length > 0 %}
+                {% for project in post_element.taxonomies.projects %}
+                    <a class="project">{{ project }}</a>
+                {% endfor %}
+            {% endif %}
+
+            <!--tags-->
+            {% if post_element.taxonomies.tags and post_element.taxonomies.tags | length > 0 %}
+                {% for tag in post_element.taxonomies.tags %}
+                    {{ <tag name={tag} colors={colors} />}}
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        {% if post_element.summary %}
+            {{ post_element.summary | safe }}
+            <a href="{{ post_element.permalink | safe }}" class="more">...read more</a>
+        {% endif %}
+    </section>
+    <!--<a href="{{ post_element.permalink | safe }}">{{ post_element.title }}</a>-->
+{% endcomponent post %}

@@ -67,9 +67,10 @@ body {
 
 a {
     text-decoration: none;
-    color: var(--a-color, var(--color-accent-medium));
+    --this-a-color: var(--color-accent-medium);
+    color: var(--a-color, var(--this-a-color));
     @media (prefers-color-scheme: dark) {
-        --a-color: var(--color-accent-light);
+        --this-a-color: var(--color-accent-light);
     }
 }
 

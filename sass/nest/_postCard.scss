@@ -1,0 +1,94 @@
+.post-card {
+    padding-block: calc(var(--spacing) * 6);
+
+    .title {
+        --a-color: var(--color-iron-darkest);
+        font-size: var(--text-large);
+    }
+
+    .more {
+        font-size: var(--text-small);
+        font-weight: 700;
+        font-family: var(--font-header);
+    }
+
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--spacing) * 1);
+        font-size: var(--text-small);
+        font-style: italic;
+        color: var(--color-iron-dark);
+
+        .item {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+            font-style: normal;
+            font-weight: 600;
+            color: var(--tag-color, var(--color-iron-dark));
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+        }
+
+        .project {
+            --project-background: var(--color-accent-lightest);
+            --project-color: var(--color-accent-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+            font-style: normal;
+            font-weight: 700;
+            color: var(--tag-color, var(--color-iron-dark));
+            cursor: pointer;
+
+            padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+            font-family: var(--font-header);
+            color: var(--project-color);
+            background: var(--project-background);
+            border-radius: var(--typical-radius);
+
+            @media (prefers-color-scheme: dark) {
+                --project-background: oklch(var(--lch-accent-darker) / 0.45);
+                --project-color: var(--color-accent-light);
+            }
+
+            @media (any-hover: hover) {
+                &:hover {
+                    --project-background: var(--color-accent-lighter);
+                    @media (prefers-color-scheme: dark) {
+                        --project-background: oklch(
+                            var(--lch-accent-darker) / 0.8
+                        );
+                    }
+                }
+            }
+
+            // &:hover {
+            //     text-decoration: underline;
+            //     text-underline-offset: 3px;
+            // }
+        }
+    }
+}
+
+@each $var in lavander, fuchsia, coral, emerald, amber {
+    .color-#{$var} {
+        --tag-color: var(--color-#{$var}-dark);
+
+        @media (prefers-color-scheme: dark) {
+            --tag-color: var(--color-#{$var}-light);
+        }
+    }
+}

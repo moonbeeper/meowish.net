@@ -83,6 +83,14 @@
     --lch-amber-lighter: 88.57% 0.06 78.3;
     --lch-amber-lightest: 94.73% 0.03 78.3;
 
+    --lch-accent-darkest: var(--lch-lavander-darkest);
+    --lch-accent-darker: var(--lch-lavander-darker);
+    --lch-accent-dark: var(--lch-lavander-dark);
+    --lch-accent-medium: var(--lch-lavander-medium);
+    --lch-accent-light: var(--lch-lavander-light);
+    --lch-accent-lighter: var(--lch-lavander-lighter);
+    --lch-accent-lightest: var(--lch-lavander-lightest);
+
     /* Actual colors OKLCH */
     --color-body: oklch(var(--lch-body, var(--lch-white)));
     --color-black: oklch(var(--lch-black));
@@ -138,13 +146,13 @@
     --color-amber-lighter: oklch(var(--lch-amber-lighter));
     --color-amber-lightest: oklch(var(--lch-amber-lightest));
 
-    --color-accent-darkest: oklch(var(--lch-lavander-darkest));
-    --color-accent-darker: oklch(var(--lch-lavander-darker));
-    --color-accent-dark: oklch(var(--lch-lavander-dark));
-    --color-accent-medium: oklch(var(--lch-lavander-medium));
-    --color-accent-light: oklch(var(--lch-lavander-light));
-    --color-accent-lighter: oklch(var(--lch-lavander-lighter));
-    --color-accent-lightest: oklch(var(--lch-lavander-lightest));
+    --color-accent-darkest: oklch(var(--lch-accent-darkest));
+    --color-accent-darker: oklch(var(--lch-accent-darker));
+    --color-accent-dark: oklch(var(--lch-accent-dark));
+    --color-accent-medium: oklch(var(--lch-accent-medium));
+    --color-accent-light: oklch(var(--lch-accent-light));
+    --color-accent-lighter: oklch(var(--lch-accent-lighter));
+    --color-accent-lightest: oklch(var(--lch-accent-lightest));
 
     @media (prefers-color-scheme: dark) {
         /* LCH colors */
@@ -201,12 +209,20 @@
         --lch-amber-lightest: 93% 0.04 78.3;
 
         /* Actual colors OKLCH */
-        --color-accent-darkest: oklch(var(--lch-fuchsia-darkest));
-        --color-accent-darker: oklch(var(--lch-fuchsia-darker));
-        --color-accent-dark: oklch(var(--lch-fuchsia-dark));
-        --color-accent-medium: oklch(var(--lch-fuchsia-medium));
-        --color-accent-light: oklch(var(--lch-fuchsia-light));
-        --color-accent-lighter: oklch(var(--lch-fuchsia-lighter));
-        --color-accent-lightest: oklch(var(--lch-fuchsia-lightest));
+        --lch-accent-darkest: var(--lch-fuchsia-darkest);
+        --lch-accent-darker: var(--lch-fuchsia-darker);
+        --lch-accent-dark: var(--lch-fuchsia-dark);
+        --lch-accent-medium: var(--lch-fuchsia-medium);
+        --lch-accent-light: var(--lch-fuchsia-light);
+        --lch-accent-lighter: var(--lch-fuchsia-lighter);
+        --lch-accent-lightest: var(--lch-fuchsia-lightest);
+
+        // --color-accent-darkest: oklch(var(--lch-fuchsia-darkest));
+        // --color-accent-darker: oklch(var(--lch-fuchsia-darker));
+        // --color-accent-dark: oklch(var(--lch-fuchsia-dark));
+        // --color-accent-medium: oklch(var(--lch-fuchsia-medium));
+        // --color-accent-light: oklch(var(--lch-fuchsia-light));
+        // --color-accent-lighter: oklch(var(--lch-fuchsia-lighter));
+        // --color-accent-lightest: oklch(var(--lch-fuchsia-lightest));
     }
 }
