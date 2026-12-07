@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}
+    projects - {{ super() }}
+{% endblock title %}
+
+{% block header %}
+    {{ <header currentLink="projects" /> }}
+{% endblock header %}
+
+{% block content %}
+    <header class="projects-head">
+        <h1 class="title">projects</h1>
+        <p class="subtitle">meow this is a subtitle for projectos</p>
+    </header>
+    <div class="project-list">
+
+        {% set section = get_section(path = "projects/_index.md") %}
+        {% set blog_section = get_section(path = "blog/_index.md") %}
+
+        {% for page in section.pages %}
+            <!--{{ page }}-->
+            {{ <project element={page} blog_pages={blog_section.pages}  /> }}
+        {% endfor %}
+
+
+        <!--<section class="project">
+            <h2 class="name">
+                <a href="#"><span class="symbol">package</span>meow</a>
+            </h2>
+            <p class="description">description</p>
+            <div class="links">
+                <a href="#"><span class="symbol">notebook</span><span class="name">blogs</span></a>
+                <a href="#"><span class="symbol">brand-github</span><span class="name">source</span></a>
+            </div>
+            <p class="latest">latest blog post</p>
+        </section>-->
+    </div>
+{% endblock content %}

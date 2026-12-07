@@ -1,0 +1,48 @@
+// duplicate of projects-head
+.post-head {
+    margin-block-end: calc(var(--spacing) * 8);
+    padding-block-end: calc(var(--spacing) * 4);
+    border-block-end: 2px dashed var(--color-iron-lighter);
+
+    .title {
+        --symbol-size: 1.1em;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1.5);
+
+        font-family: var(--font-header);
+        font-size: 3.75rem; //60px
+        margin-block-end: calc(var(--spacing) * 1.5);
+
+        .symbol {
+            color: var(--color-accent-medium);
+            @media (prefers-color-scheme: dark) {
+                color: var(--color-accent-light);
+            }
+        }
+    }
+
+    .subtitle {
+        font-size: var(--text-medium);
+        margin-block-end: calc(var(--spacing) * 4);
+    }
+}
+
+.no-posts {
+    inline-size: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: calc(var(--spacing) * 8);
+
+    > .content {
+        text-align: center;
+        padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+        border-radius: var(--typical-radius);
+        border: 1.5px dashed var(--color-amber-dark);
+        .project-title {
+            font-weight: 600;
+            font-family: var(--font-header);
+        }
+    }
+}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}
+    {{ page.title }} - {{ super() }}
+{% endblock title %}
+
+{% block header %}
+    {{ <header currentLink="projects" /> }}
+{% endblock header %}
+
+{% block content %}
+    {% set section = get_section(path = "blog/_index.md") %}
+    {% set projectPosts = [] %}
+    {% for post in section.pages %}
+        {% set taxonomies = post.taxonomies or {} %}
+        {% set projects = taxonomies.project or [] %}
+        {% set_global good = false %}
+
+        {% for project in projects %}
+            {% if project == page.title %}
+                {% set_global good = true %}
+                <!--{{ post }}-->
+                {% break %}
+            {% endif %}
+        {% endfor %}
+
+
+        {% if not good %}
+            {% continue %}
+        {% endif %}
+
+        {% set_global projectPosts = [...projectPosts, post] %}
+    {% endfor %}
+    {% set postCount = projectPosts | length %}
+
+    <header class="post-head">
+        <h1 class="title"><span class="symbol">package</span>{{ page.title }}</h1>
+        <div class="subtitle">{{ page.summary | safe }}</div>
+        <div class="project--links">
+            {% if postCount > 0 %}
+                <a href="{{ get_url(path='project/' ~ page.title | slugify ~ '/rss.xml') }}"><span class="symbol">rss</span><span class="name">rss</span></a>
+            {% endif %}
+            {% if page.extra.repository_url %}
+                <a href="{{ page.extra.repository_url }}"><span class="symbol">brand-github</span><span class="name">source</span></a>
+            {% endif %}
+        </div>
+    </header>
+    <h2 class="section--title">posts</h2>
+
+    {% for post in projectPosts %}
+        {{ <post element={post} colors={config.extra.tag_colors} /> }}
+    {% endfor %}
+
+    {% if postCount == 0 %}
+        <div class="no-posts">
+            <div class="content">
+                <span>?</span>
+                <p>project <span class="project-title">{{ page.title }}</span> has no posts yet. Check back latah!</p>
+            </div>
+        </div>
+    {% endif %}
+{% endblock content %}

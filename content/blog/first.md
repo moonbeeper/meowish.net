@@ -4,7 +4,7 @@ date = 2019-11-27
 
 [taxonomies]
 tags = ["meow", "poop"]
-projects = ["poop"]
+project = ["poop"]
 +++
 
 summaary meow

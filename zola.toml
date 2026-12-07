@@ -1,5 +1,8 @@
 # The URL the site will be built for
 base_url = "https://meowish.net"
+# rss stuff + title
+title = "moonbeeper's blog"
+author = "moonbeeper"
 
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
@@ -8,9 +11,13 @@ compile_sass = true
 build_search_index = true
 
 taxonomies = [
-    {name = "tags", render = true},
-    {name = "projects", render = true}
+    {name = "tags", render = true, feed = true},
+    {name = "project", render = true, feed = true}
 ]
+
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
+
 [markdown]
 
 [markdown.highlighting]

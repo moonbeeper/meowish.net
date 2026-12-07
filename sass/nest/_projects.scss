@@ -1,0 +1,94 @@
+.projects-head {
+    margin-block-end: calc(var(--spacing) * 8);
+
+    .title {
+        font-family: var(--font-header);
+        font-size: 3.75rem; //60px
+        margin-block-end: calc(var(--spacing) * 1.5);
+    }
+
+    .subtitle {
+        font-size: var(--text-medium);
+    }
+}
+
+.project-list {
+    display: grid;
+    grid-template-rows: 1fr;
+    gap: calc(var(--spacing) * 4);
+}
+
+.project-card {
+    padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+    border: 2px dashed var(--color-iron-light);
+    border-radius: var(--typical-radius);
+    transition-property: border-color;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+
+    &:hover {
+        border-style: solid;
+        border-color: var(--color-accent-medium);
+    }
+
+    > .name {
+        font-size: var(--text-large);
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            color: var(--color-iron-darkest);
+            gap: calc(var(--spacing) * 1.5);
+            transition-property: color;
+            transition-duration: 0.1s;
+            transition-timing-function: ease-out;
+
+            .symbol {
+                color: var(--this-a-color);
+            }
+
+            &:hover {
+                color: var(--this-a-color);
+            }
+        }
+    }
+
+    .description {
+        margin-block: calc(var(--spacing) * 3);
+        color: var(--color-iron-darker);
+    }
+
+    .latest {
+        margin-block-start: calc(var(--spacing) * 3);
+        padding-block-start: calc(var(--spacing) * 3);
+        border-block-start: 2px dashed var(--color-iron-lighter);
+        font-size: var(--text-small);
+        font-style: italic;
+        color: var(--color-iron-dark);
+        a {
+            font-style: normal;
+            font-weight: 700;
+        }
+    }
+}
+
+.project--links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 5);
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 2);
+        font-family: var(--font-header);
+        font-weight: 700;
+
+        .name {
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+        }
+    }
+}

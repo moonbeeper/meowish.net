@@ -51,7 +51,7 @@ for (const outline of iconsOutline) {
 
   console.log("fixing '" + icons[idx].name + "'...");
   icons[idx].svg = await SVGFixer.fixString(icons[idx].svg);
-  console.log("done fixing '" + icons[idx].name);
+  console.log("done fixing '" + icons[idx].name + "'");
   icons[idx].name = icons[idx].name.replace("_outline", "");
 }
 

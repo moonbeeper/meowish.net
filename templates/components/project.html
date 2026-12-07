@@ -1,0 +1,33 @@
+{% component project(@element, @blog_pages) %}
+    {% set latest_post = false %}
+    {% set post_count = 0 %}
+
+    {% for page in blog_pages %}
+        {% set taxonomies = page.taxonomies or {} %}
+        {% set projects = taxonomies.project or [] %}
+        {% for project in projects %}
+            {% if project == element.title %}
+                {% if not latest_post %}
+                    {% set_global latest_post = page %}
+                {% endif %}
+                {% set_global post_count = post_count + 1 %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    <section class="project-card">
+        <h2 class="name">
+            <a href="{{ element.permalink | safe }}"><span class="symbol">package</span>{{ element.title }}</a>
+        </h2>
+        <div class="description">{{ element.summary | safe }}</div>
+        <div class="project--links">
+            <a href="#"><span class="symbol">notebook</span><span class="name">{{ post_count }} blog{{ post_count | pluralize }}</span></a>
+            {% if element.extra.repository_url %}
+                <a href="{{ element.extra.repository_url }}"><span class="symbol">brand-github</span><span class="name">source</span></a>
+            {% endif %}
+        </div>
+        {% if latest_post %}
+            <p class="latest">latest post: <a href="{{ latest_post.permalink | safe }}">{{ latest_post.title }}</a></p>
+        {% endif %}
+    </section>
+{% endcomponent project %}

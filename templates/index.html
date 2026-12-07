@@ -4,13 +4,11 @@
     <h2 class="section--title">latest posts</h2>
 
     {% set section = get_section(path = "blog/_index.md") %}
-
-
     {% for page in section.pages %}
         {% if loop.index >= 5 %}
             {% break %}
         {% endif %}
-        {{ <post post_element={page} colors={config.extra.tag_colors} /> }}
+        {{ <post element={page} colors={config.extra.tag_colors} /> }}
         <!--<a href="{{ page.permalink | safe }}">{{ page.title }}</a>-->
     {% endfor %}
 

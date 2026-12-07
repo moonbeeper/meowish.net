@@ -97,13 +97,3 @@
         color: var(--color-iron-darker);
     }
 }
-
-@each $var in lavander, fuchsia, coral, emerald, amber {
-    .color-#{$var} {
-        --tag-color: var(--color-#{$var}-dark);
-
-        @media (prefers-color-scheme: dark) {
-            --tag-color: var(--color-#{$var}-light);
-        }
-    }
-}

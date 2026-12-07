@@ -13,12 +13,14 @@
         <span class="item"><span class="symbol" aria-hidden="true">calendar-event</span>posted {{ updated_at }}</span>
 
         <!--read time-->
-        <span class="item"><span class="symbol" aria-hidden="true">clock</span>{{ reading_time }} minute read</span>
+        <span class="item"><span class="symbol"
+                                 aria-hidden="true">clock</span>{{ reading_time }} minute{{ reading_time | pluralize }} read</span>
 
         <!--project-->
         {% if projects and projects | length > 0 %}
             {% for project in projects %}
-                <a class="project"><span class="symbol" aria-hidden="true">package</span>{{ project }}</a>
+                <a class="project"
+                   href="{{ get_url(path='projects/' ~ project | slugify) }}"><span class="symbol" aria-hidden="true">package</span>{{ project }}</a>
             {% endfor %}
         {% endif %}
 
@@ -31,22 +33,22 @@
     </div>
 {% endcomponent post_meta %}
 
-{% component post(@post_element, colors: array) %}
+{% component post(@element, colors: array) %}
     <section class="post-card">
         <h2 class="title">
-            <a href="{{ post_element.permalink | safe }}">{{ post_element.title }}</a>
+            <a href="{{ element.permalink | safe }}">{{ element.title }}</a>
         </h2>
-        {% set date = post_element.date %}
-        {% if post_element.updated %}
-            {% set date = post_element.updated %}
+        {% set date = element.date %}
+        {% if element.updated %}
+            {% set date = element.updated %}
         {% endif %}
-        {{ <post_meta updated_at={date or "unknown"} reading_time={post_element.reading_time or 0} projects={post_element.taxonomies.projects or []} tags={post_element.taxonomies.tags or []} colors={colors or []} /> }}
-        {% if post_element.summary %}
+        {{ <post_meta updated_at={date or "unknown"} reading_time={element.reading_time or 0} projects={element.taxonomies.project or []} tags={element.taxonomies.tags or []} colors={colors or []} /> }}
+        {% if element.summary %}
             <div class="summary">
-                <p>{{ post_element.summary | safe }}</p>
+                <p>{{ element.summary | safe }}</p>
             </div>
-            <a href="{{ post_element.permalink | safe }}" class="more">...read more</a>
+            <a href="{{ element.permalink | safe }}" class="more">...read more</a>
         {% endif %}
     </section>
-    <!--<a href="{{ post_element.permalink | safe }}">{{ post_element.title }}</a>-->
+    <!--<a href="{{ element.permalink | safe }}">{{ element.title }}</a>-->
 {% endcomponent post %}

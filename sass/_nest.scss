@@ -1,6 +1,8 @@
 @import "nest/header";
 @import "nest/section";
 @import "nest/postCard";
+@import "nest/projects";
+@import "nest/post";
 
 .layout {
     inline-size: 100%;
@@ -11,4 +13,14 @@
 
 #main {
     padding-block: calc(var(--spacing) * 10);
+}
+
+@each $var in lavander, fuchsia, coral, emerald, amber {
+    .color-#{$var} {
+        --tag-color: var(--color-#{$var}-dark);
+
+        @media (prefers-color-scheme: dark) {
+            --tag-color: var(--color-#{$var}-light);
+        }
+    }
 }

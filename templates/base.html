@@ -2,7 +2,11 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <title>MyBlog</title>
+        <title>
+            {% block title %}
+                {{ config.title | safe }}
+            {% endblock title %}
+        </title>
         <link rel="stylesheet"
               href="{{ get_url(path='root.css', trailing_slash=false) | safe }}" />
 
