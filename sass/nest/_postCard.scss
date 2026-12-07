@@ -1,9 +1,15 @@
 .post-card {
     padding-block: calc(var(--spacing) * 6);
+    border-block-end: 2px dashed var(--color-iron-lighter);
+
+    &:last-child {
+        border-block-end: 0;
+    }
 
     .title {
         --a-color: var(--color-iron-darkest);
         font-size: var(--text-large);
+        margin-block-end: calc(var(--spacing) * 1.5);
     }
 
     .more {
@@ -84,6 +90,11 @@
             //     text-underline-offset: 3px;
             // }
         }
+    }
+
+    .summary {
+        margin-block: calc(var(--spacing) * 3);
+        color: var(--color-iron-darker);
     }
 }
 

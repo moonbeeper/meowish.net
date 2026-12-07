@@ -42,7 +42,9 @@
         {% endif %}
         {{ <post_meta updated_at={date or "unknown"} reading_time={post_element.reading_time or 0} projects={post_element.taxonomies.projects or []} tags={post_element.taxonomies.tags or []} colors={colors or []} /> }}
         {% if post_element.summary %}
-            {{ post_element.summary | safe }}
+            <div class="summary">
+                <p>{{ post_element.summary | safe }}</p>
+            </div>
             <a href="{{ post_element.permalink | safe }}" class="more">...read more</a>
         {% endif %}
     </section>

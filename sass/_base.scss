@@ -11,7 +11,7 @@ body {
     text-size-adjust: none;
     font-family: var(--font-body);
     font-size: var(--text-semi-normal);
-    line-height: 1.428;
+    line-height: 1.65;
 
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -87,6 +87,7 @@ h3 {
     font-weight: 700;
     letter-spacing: -0.01em; // looks tighter
     text-wrap: balance;
+    line-height: 1.2;
 }
 
 .symbol {
