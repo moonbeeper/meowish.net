@@ -1,0 +1,18 @@
+{
+  "type": "module",
+  "scripts": {
+    "font": "node ./svg_font/work.ts",
+    "makeFont": "yarn font && cp ./svg_font/output/font.woff2 ./static/fonts/icons.woff2",
+    "dev": "zola serve"
+  },
+  "packageManager": "yarn@4.19.0",
+  "dependencies": {
+    "ifont": "^2.1.0",
+    "oslllo-svg-fixer": "^7.0.0",
+    "ttf2woff2": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

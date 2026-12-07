@@ -1,0 +1,8 @@
+they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icons
+
+- rss (outline)
+- calendar-event (filled)
+- arrow-big-right-line (filled)
+- clock (filled)
+- package (filled)
+- tag (filled)
