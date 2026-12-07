@@ -2,7 +2,9 @@ they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icon
 
 - rss (outline)
 - calendar-event (filled)
-- arrow-big-right-line (filled)
+
+<!--- arrow-big-right-line (filled)-->
+
 - clock (filled)
 - package (filled)
 - tag (filled)
@@ -10,5 +12,6 @@ they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icon
 - notebook (outline)
 - arrow-left (outline)
 - asterisk (outline)
+- arrow-right (outline)
 
 <!--- arrow-big-left-line (filled)-->

@@ -11,6 +11,12 @@
         {{ <post element={page} colors={config.extra.tag_colors} /> }}
         <!--<a href="{{ page.permalink | safe }}">{{ page.title }}</a>-->
     {% endfor %}
+    <div class="index-actions">
+        <a href="{{ get_url(path = 'blog') }}"
+           class="item view-more">view more posts <span class="symbol">arrow-right</span></a>
+        <a href="{{ get_url(path = 'rss.xml') }}"
+           class="item rss color-amber"><span class="symbol">rss</span> <span class="text">rss</span></a>
+    </div>
 
 
     <!--<h1 class="title">
