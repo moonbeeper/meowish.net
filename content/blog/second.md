@@ -1,6 +1,9 @@
 +++
 title = "My second post"
 date = 2019-11-27
+[taxonomies]
+tags = ["chicken"]
+
 +++
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis felis quis arcu rutrum egestas vel non nisi. Quisque volutpat nibh magna, a interdum mauris faucibus eu. Morbi consectetur, ante.

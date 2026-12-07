@@ -1,0 +1,81 @@
+.blog-container {
+    display: grid;
+    grid-template-columns: fit-content(12.5rem) minmax(0, 1fr); //200px 1fr
+    gap: calc(var(--spacing) * 4);
+
+    > .nav {
+        position: sticky;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--spacing) * 1);
+        padding-block-start: calc(var(--spacing) * 4);
+        inset-block-start: calc(var(--spacing) * 6);
+
+        > .nav-section {
+            font-family: var(--font-header);
+            font-size: var(--text-small);
+            font-weight: 700;
+            color: var(--color-iron-dark);
+            text-transform: uppercase;
+            margin-block-start: calc(var(--spacing) * 4);
+        }
+
+        > .nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+            font-style: normal;
+            font-weight: 700;
+            cursor: pointer;
+            transition-property: background, color;
+            transition-duration: 0.1s;
+            transition-timing-function: ease-out;
+
+            padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+            font-family: var(--font-header);
+            border-radius: var(--typical-radius);
+            color: var(--item-color, var(--color-iron-darkest));
+            background: var(--item-background, transparent);
+
+            @media (prefers-color-scheme: dark) {
+                --item-color: var(--color-iron-darker);
+            }
+
+            @media (any-hover: hover) {
+                &:hover {
+                    --item-background: var(--color-iron-lightest);
+                    @media (prefers-color-scheme: dark) {
+                        --item-background: oklch(
+                            var(--lch-iron-lighter) / 0.35
+                        );
+                    }
+                }
+            }
+
+            &[aria-current="page"] {
+                --item-background: var(--color-iron-lightest);
+
+                @media (prefers-color-scheme: dark) {
+                    --item-background: oklch(var(--lch-iron-lighter) / 0.35);
+                }
+            }
+
+            > .count {
+                margin-inline-start: auto;
+                padding-inline-start: calc(var(--spacing) * 2);
+            }
+
+            > .project {
+                --tag-color: var(--this-a-color);
+            }
+
+            > .root {
+                --tag-color: var(--color-lavander-medium);
+            }
+
+            > .symbol {
+                color: var(--tag-color, inherit);
+            }
+        }
+    }
+}

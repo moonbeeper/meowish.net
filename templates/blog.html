@@ -1,12 +1,76 @@
 {% extends "base.html" %}
+{% block title %}
+    {{ section.title }} - {{ super() }}
+{% endblock title %}
+
+{% block header %}
+    {{ <header currentLink="blog" /> }}
+{% endblock header %}
 
 {% block content %}
-    <h1 class="title">{{ section.title }}</h1>
-    <ul>
-        <!-- If you are using pagination, section.pages will be empty.
-       You need to use the paginator object -->
-        {% for page in section.pages %}
-            <li><a href="{{ page.permalink | safe }}">{{ page.title }}</a></li>
-        {% endfor %}
-    </ul>
+    {% set tags = get_taxonomy(kind = "tags") %}
+    {% set projects = get_taxonomy(kind = "project") %}
+
+    <div class="blog-container">
+        <nav class="nav">
+            <a class="nav-item"
+               href="{{ get_url(path='blog') }}"
+               {% if current_path == "/blog/" %} aria-current="page" {% endif %}>
+                <span class="symbol root">asterisk</span>
+                all posts
+                <span class="count">{{ section.pages | length }}</span>
+            </a>
+            {% if projects.items | length > 0 %}
+                <p class="nav-section">projects</p>
+
+                {% for project in projects.items %}
+                    <a class="nav-item"
+                       href="{{ get_url(path='projects/' ~ project.slug) }}"
+                       {% if current_path == project.path %} aria-current="page" {% endif %}>
+                        <span class="symbol project">package</span>
+                        {{ project.name }}
+                        <span class="count">{{ project.page_count }}</span>
+                    </a>
+
+                {% endfor %}
+            {% endif %}
+
+            {% if tags.items | length > 0 %}
+                <p class="nav-section">tags</p>
+
+                {% for tag in tags.items %}
+                    <a class="nav-item"
+                       href="{{ tag.permalink | safe }}"
+                       {% if current_path == tag.path %} aria-current="page" {% endif %}>
+                        {% set color | trim %}
+                            {{ <tag_color name={tag.name} colors={config.extra.tag_colors}/> }}
+                        {% endset %}
+
+                        <span class="symbol color-{{ color }}">tag</span>
+                        {{ tag.name }}
+                        <span class="count">{{ tag.page_count }}</span>
+                    </a>
+
+                {% endfor %}
+            {% endif %}
+
+            <!--<a class="nav-item">item</a>
+            <a class="nav-item">item</a>
+            <a class="nav-item">item</a>-->
+        </nav>
+        <div class="posts">
+            {% if section.pages | length > 0 %}
+                {% for page in section.pages %}
+                    {{ <post element={page} colors={config.extra.tag_colors} /> }}
+                {% endfor %}
+            {% else %}
+                <div class="no-posts">
+                    <div class="content">
+                        <span>?</span>
+                        <p>section <span class="project-title">{{ section.title }}</span> has no posts yet. Check back latah!</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 {% endblock content %}

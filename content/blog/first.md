@@ -3,7 +3,7 @@ title = "My first post"
 date = 2019-11-27
 
 [taxonomies]
-tags = ["meow", "poop"]
+tags = ["mrawow", "poop", "chicken"]
 project = ["poop"]
 +++
 

@@ -57,7 +57,7 @@
             gap: calc(var(--spacing) * 1);
             font-style: normal;
             font-weight: 700;
-            color: var(--tag-color, var(--color-iron-dark));
+            // color: var(--tag-color, var(--color-iron-dark));
             cursor: pointer;
             transition-property: background, color;
             transition-duration: 0.1s;

@@ -1,11 +1,9 @@
-{% component tag(name: string, colors: array) %}
+{% component tag_color(name: string, colors: array) %}
     {% set colors_len = colors | length %}
     {% set hash = get_hash(literal = name, sha_type = 256, base64 = false) %}
     {% set idx = (hash[:16] | int(base=16)) % colors_len %}
-    <!--{{ idx }}-->
-    <a class="tag color-{{ colors[idx] }}"><span class="symbol"
-                                                 aria-hidden="true">tag</span><span class="name">{{ name }}</span></a>
-{% endcomponent tag %}
+    {{ colors[idx] }}
+{% endcomponent tag_color %}
 
 {% component post_meta(updated_at: string = "unknown", reading_time: number = 0, projects: array = [], tags: array = [], colors: array = []) %}
     <div class="meta">
@@ -27,7 +25,12 @@
         <!--tags-->
         {% if tags and tags | length > 0 %}
             {% for tag in tags %}
-                {{ <tag name={tag} colors={colors} />}}
+                {% set color | trim %}
+                    {{ <tag_color name={tag} colors={colors}/> }}
+                {% endset %}
+
+                <a class="tag color-{{ color }}"><span class="symbol"
+                                                       aria-hidden="true">tag</span><span class="name">{{ tag }}</span></a>
             {% endfor %}
         {% endif %}
     </div>

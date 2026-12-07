@@ -1,16 +1,2 @@
-{% extends "base.html" %}
-{% block title %}
-    blog - moonbeeper's website
-{% endblock title %}
-
-{% block header %}
-    {{ <header currentLink="blog" /> }}
-{% endblock header %}
-
-{% block content %}
-    <header class="projects-head">
-        <h1 class="title">projects</h1>
-        <p class="subtitle">meow this is a subtitle for projectos</p>
-    </header>
-    <div class="project-list">a</div>
-{% endblock content %}
+redirecting to actual page :3
+<meta http-equiv="refresh" content="0; url={{ get_url(path='blog') }}">

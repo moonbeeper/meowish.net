@@ -9,5 +9,6 @@ they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icon
 - brand-github (filled)
 - notebook (outline)
 - arrow-left (outline)
+- asterisk (outline)
 
 <!--- arrow-big-left-line (filled)-->
