@@ -30,3 +30,11 @@
     font-weight: 300 700;
     src: url("fonts/Quicksand.woff2") format("woff2");
 }
+
+@font-face {
+    font-family: "MeowIcons"; // idk google does this with their material icons
+    font-style: normal;
+    font-display: block;
+    font-weight: 400;
+    src: url("fonts/icons.woff2") format("woff2");
+}

@@ -88,3 +88,21 @@ h3 {
     letter-spacing: -0.01em; // looks tighter
     text-wrap: balance;
 }
+
+.symbol {
+    font-family: var(--font-icons);
+    font-size: var(--symbol-size, 1.5rem);
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    font-feature-settings: "liga";
+    text-transform: none;
+    font-style: normal;
+    letter-spacing: normal;
+    text-decoration: none !important;
+
+    pointer-events: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}

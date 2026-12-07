@@ -3,36 +3,44 @@
     {% set hash = get_hash(literal = name, sha_type = 256, base64 = false) %}
     {% set idx = (hash[:16] | int(base=16)) % colors_len %}
     <!--{{ idx }}-->
-    <a class="tag color-{{ colors[idx] }}">{{ name }}</a>
+    <a class="tag color-{{ colors[idx] }}"><span class="symbol"
+                                                 aria-hidden="true">tag</span><span class="name">{{ name }}</span></a>
 {% endcomponent tag %}
+
+{% component post_meta(updated_at: string = "unknown", reading_time: number = 0, projects: array = [], tags: array = [], colors: array = []) %}
+    <div class="meta">
+        <!--when-->
+        <span class="item"><span class="symbol" aria-hidden="true">calendar-event</span>posted {{ updated_at }}</span>
+
+        <!--read time-->
+        <span class="item"><span class="symbol" aria-hidden="true">clock</span>{{ reading_time }} minute read</span>
+
+        <!--project-->
+        {% if projects and projects | length > 0 %}
+            {% for project in projects %}
+                <a class="project"><span class="symbol" aria-hidden="true">package</span>{{ project }}</a>
+            {% endfor %}
+        {% endif %}
+
+        <!--tags-->
+        {% if tags and tags | length > 0 %}
+            {% for tag in tags %}
+                {{ <tag name={tag} colors={colors} />}}
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endcomponent post_meta %}
 
 {% component post(@post_element, colors: array) %}
     <section class="post-card">
         <h2 class="title">
             <a href="{{ post_element.permalink | safe }}">{{ post_element.title }}</a>
         </h2>
-        <div class="meta">
-            <!--when-->
-            <span class="item">posted {{ post_element.date }}</span>
-
-            <!--read time-->
-            <span class="item">{{ post_element.reading_time }} minute read</span>
-
-            <!--project-->
-            {% if post_element.taxonomies.projects and post_element.taxonomies.projects | length > 0 %}
-                {% for project in post_element.taxonomies.projects %}
-                    <a class="project">{{ project }}</a>
-                {% endfor %}
-            {% endif %}
-
-            <!--tags-->
-            {% if post_element.taxonomies.tags and post_element.taxonomies.tags | length > 0 %}
-                {% for tag in post_element.taxonomies.tags %}
-                    {{ <tag name={tag} colors={colors} />}}
-                {% endfor %}
-            {% endif %}
-        </div>
-
+        {% set date = post_element.date %}
+        {% if post_element.updated %}
+            {% set date = post_element.updated %}
+        {% endif %}
+        {{ <post_meta updated_at={date or "unknown"} reading_time={post_element.reading_time or 0} projects={post_element.taxonomies.projects or []} tags={post_element.taxonomies.tags or []} colors={colors or []} /> }}
         {% if post_element.summary %}
             {{ post_element.summary | safe }}
             <a href="{{ post_element.permalink | safe }}" class="more">...read more</a>

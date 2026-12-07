@@ -13,10 +13,11 @@
     }
 
     .meta {
+        --symbol-size: 1.1em;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: calc(var(--spacing) * 1);
+        gap: calc(var(--spacing) * 4);
         font-size: var(--text-small);
         font-style: italic;
         color: var(--color-iron-dark);
@@ -24,19 +25,19 @@
         .item {
             display: inline-flex;
             align-items: center;
-            gap: calc(var(--spacing) * 2);
+            gap: calc(var(--spacing) * 1);
         }
 
         .tag {
             display: inline-flex;
             align-items: center;
-            gap: calc(var(--spacing) * 2);
+            gap: calc(var(--spacing) * 1);
             font-style: normal;
             font-weight: 600;
             color: var(--tag-color, var(--color-iron-dark));
             cursor: pointer;
 
-            &:hover {
+            &:hover .name {
                 text-decoration: underline;
                 text-underline-offset: 3px;
             }
@@ -47,11 +48,14 @@
             --project-color: var(--color-accent-dark);
             display: inline-flex;
             align-items: center;
-            gap: calc(var(--spacing) * 2);
+            gap: calc(var(--spacing) * 1);
             font-style: normal;
             font-weight: 700;
             color: var(--tag-color, var(--color-iron-dark));
             cursor: pointer;
+            transition-property: background, color;
+            transition-duration: 0.1s;
+            transition-timing-function: ease-out;
 
             padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
             font-family: var(--font-header);

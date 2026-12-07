@@ -5,6 +5,7 @@
 
     {% set section = get_section(path = "blog/_index.md") %}
 
+
     {% for page in section.pages %}
         {% if loop.index >= 5 %}
             {% break %}
