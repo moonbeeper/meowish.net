@@ -12,12 +12,30 @@
         inset-block-start: calc(var(--spacing) * 6);
 
         > .nav-section {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
             font-family: var(--font-header);
             font-size: var(--text-small);
             font-weight: 700;
             color: var(--color-iron-dark);
             text-transform: uppercase;
             margin-block-start: calc(var(--spacing) * 4);
+
+            // https://stackoverflow.com/a/28097029
+            &::after {
+                content: "";
+                flex: 1;
+                block-size: 0.4em;
+                background-image: radial-gradient(
+                    circle,
+                    currentcolor 1px,
+                    transparent 1.5px
+                );
+                background-position: bottom;
+                background-size: 1ex 4.5px;
+                background-repeat: space no-repeat;
+            }
         }
 
         > .nav-item {
@@ -31,7 +49,7 @@
             transition-duration: 0.1s;
             transition-timing-function: ease-out;
 
-            padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+            padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
             font-family: var(--font-header);
             border-radius: var(--typical-radius);
             color: var(--item-color, var(--color-iron-darkest));
@@ -62,6 +80,8 @@
 
             > .count {
                 margin-inline-start: auto;
+                // margin-block: auto;
+                font-size: var(--text-small);
                 padding-inline-start: calc(var(--spacing) * 2);
             }
 

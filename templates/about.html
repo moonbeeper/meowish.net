@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block title %}
-    about - {{ super() }}
+    {{ page.title }} - {{ super() }}
 {% endblock title %}
 
 {% block header %}
     {{ <header currentLink="about" /> }}
 {% endblock header %}
+
+{% block content %}
+    about page
+{% endblock content %}

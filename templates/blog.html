@@ -64,12 +64,13 @@
                     {{ <post element={page} colors={config.extra.tag_colors} /> }}
                 {% endfor %}
             {% else %}
-                <div class="no-posts">
+                {{ <ohNoes what={section.title} category="section"/> }}
+                <!--<div class="no-posts">
                     <div class="content">
                         <span>?</span>
                         <p>section <span class="project-title">{{ section.title }}</span> has no posts yet. Check back latah!</p>
                     </div>
-                </div>
+                </div>-->
             {% endif %}
         </div>
     </div>

@@ -66,12 +66,15 @@
                         {{ <post element={page} colors={config.extra.tag_colors} /> }}
                     {% endfor %}
                 {% else %}
-                    <div class="no-posts">
+                    <!--can it even reach this state? tags are only created when a post is actually using them-->
+                    <!--<div class="no-posts">
                         <div class="content">
                             <span>?</span>
                             <p>tag <span class="project-title">{{ term.name }}</span> has no posts yet. Check back latah!</p>
                         </div>
-                    </div>
+                    </div>-->
+
+                    {{ <ohNoes what={term.name} category="tag"/> }}
                 {% endif %}
             </div>
         </div>

@@ -1,0 +1,23 @@
+{% component ohNoes(category: string, what: string = "", noWhat: string = "posts") %}
+    {% set oh_noes_dark = resize_image(path = '/static/images/oh_noes_dark.png', width = 256, height = 256, format = 'webp') %}
+    {% set oh_noes_white = resize_image(path = '/static/images/oh_noes_white.png', width = 256, height = 256, format = 'webp') %}
+
+    <div class="oh-noes">
+        <div class="content">
+            <picture>
+                <source srcset="{{ oh_noes_dark.url }}" media="(prefers-color-scheme: dark)" />
+                <img src="{{ oh_noes_white.url }}" alt="oh noes question mark" />
+            </picture>
+            <p>
+                {% if not what %}
+                    this
+                {% endif %}
+                {{ category }}
+                {% if what %}
+                    <span class="what">{{ what }}</span>
+                {% endif %}
+                has no {{ noWhat }} yet. Check back latah!
+            </p>
+        </div>
+    </div>
+{% endcomponent ohNoes %}
