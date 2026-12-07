@@ -33,6 +33,7 @@
     {% set postCount = projectPosts | length %}
 
     <header class="post-head">
+        <a href="{{ get_url(path='projects') }}" class="back"><span class="symbol">arrow-left</span>all projects</a>
         <h1 class="title"><span class="symbol">package</span>{{ page.title }}</h1>
         <div class="subtitle">{{ page.summary | safe }}</div>
         <div class="project--links">

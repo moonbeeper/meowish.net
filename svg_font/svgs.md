@@ -8,3 +8,6 @@ they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icon
 - tag (filled)
 - brand-github (filled)
 - notebook (outline)
+- arrow-left (outline)
+
+<!--- arrow-big-left-line (filled)-->

@@ -6,7 +6,7 @@
 
     .title {
         --symbol-size: 1.1em;
-        display: inline-flex;
+        display: flex;
         align-items: center;
         gap: calc(var(--spacing) * 1.5);
 
@@ -24,6 +24,21 @@
 
     .subtitle {
         font-size: var(--text-medium);
+        margin-block-end: calc(var(--spacing) * 4);
+    }
+
+    .back {
+        --symbol-size: 1.1em;
+        > .symbol {
+            -webkit-text-stroke: 0.04em currentColor; // makes the head be jagged :(
+        }
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1);
+
+        font-family: var(--font-header);
+        font-size: var(--text-small);
+        font-weight: 700;
         margin-block-end: calc(var(--spacing) * 4);
     }
 }
