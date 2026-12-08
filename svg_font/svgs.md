@@ -13,5 +13,9 @@ they all come from mr [Tabler Icons](https://tabler.io/icons). i like their icon
 - arrow-left (outline)
 - asterisk (outline)
 - arrow-right (outline)
+- info-circle (filled)
+- bulb (filled)
+- alert-triangle (filled)
+- alert-hexagon (filled)
 
 <!--- arrow-big-left-line (filled)-->

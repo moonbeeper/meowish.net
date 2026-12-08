@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% set read_time = page.reading_time or 0 %}
+    {% set projects = page.taxonomies.project or [] %}
+    {% set tags = page.taxonomies.tags or [] %}
+    {% set date = page.date %}
+    {% if page.updated %}
+        {% set date = page.updated %}
+    {% endif %}
+
+    <header class="post--head">
+        <a href="{{ get_url(path='blog') }}" class="back"><span class="symbol">arrow-left</span>all posts</a>
+        <h1 class="title">{{ page.title }}</h1>
+        {{
+            <post_meta
+            updated_at={date}
+            reading_time={read_time}
+            projects={projects}
+            tags={tags}
+            colors={config.extra.tag_colors}
+            />
+        }}
+    </header>
+
+    <div class="table-contents">
+        <p>table of contents</p>
+        {% if page.toc %}
+            <ul>
+                {% for h1 in page.toc %}
+                    <li>
+                        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+                        {% if h1.children %}
+                            <ul>
+                                {% for h2 in h1.children %}
+                                    <li>
+                                        <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    <!--<h1 class="title">{{ page.title }}</h1>
+    <p class="subtitle"><strong>{{ page.date }}</strong></p>-->
+    <div class="post--content">{{ page.content | safe }}</div>
+{% endblock content %}

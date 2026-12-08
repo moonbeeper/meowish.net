@@ -1,5 +1,5 @@
-// duplicate of projects-head
-.post-head {
+// duplicate of projects--head
+.post--head {
     margin-block-end: calc(var(--spacing) * 8);
     padding-block-end: calc(var(--spacing) * 4);
     border-block-end: 2px dashed var(--color-iron-lighter);
@@ -40,5 +40,290 @@
         font-size: var(--text-small);
         font-weight: 700;
         margin-block-end: calc(var(--spacing) * 4);
+    }
+}
+
+.post--meta {
+    --symbol-size: 1.1em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+    font-size: var(--text-small);
+    font-style: italic;
+    color: var(--color-iron-dark);
+
+    .item {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1);
+    }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1);
+        font-style: normal;
+        font-weight: 600;
+        color: var(--tag-color, var(--color-iron-dark));
+        cursor: pointer;
+
+        &:hover .name {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+    }
+
+    .project {
+        --project-background: var(--color-accent-lightest);
+        --project-color: var(--color-accent-dark);
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1);
+        font-style: normal;
+        font-weight: 700;
+        // color: var(--tag-color, var(--color-iron-dark));
+        cursor: pointer;
+        transition-property: background, color;
+        transition-duration: 0.1s;
+        transition-timing-function: ease-out;
+
+        padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+        font-family: var(--font-header);
+        color: var(--project-color);
+        background: var(--project-background);
+        border-radius: var(--typical-radius);
+
+        @media (prefers-color-scheme: dark) {
+            --project-background: oklch(var(--lch-accent-darker) / 0.45);
+            --project-color: var(--color-accent-light);
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                --project-background: var(--color-accent-lighter);
+                @media (prefers-color-scheme: dark) {
+                    --project-background: oklch(var(--lch-accent-darker) / 0.8);
+                }
+            }
+        }
+
+        // &:hover {
+        //     text-decoration: underline;
+        //     text-underline-offset: 3px;
+        // }
+    }
+}
+
+.table-contents {
+    padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+    border: 2px dashed var(--color-iron-light);
+    border-radius: var(--typical-radius);
+    margin-block-end: calc(var(--spacing) * 10);
+    font-family: var(--font-header);
+    font-weight: 700;
+
+    p {
+        font-size: var(--text-medium);
+        color: var(--color-iron-dark);
+    }
+
+    > ul > li > a {
+        --a-color: var(--color-iron-darkest);
+    }
+
+    ul ul a {
+        font-weight: 500;
+        --a-color: var(--color-iron-dark);
+    }
+
+    a {
+        // --a-color: var(--color-iron-darker);
+        &:hover {
+            --a-color: var(--this-a-color);
+        }
+    }
+
+    li::marker {
+        color: var(--this-a-color, var(--color-accent-medium));
+    }
+}
+
+.post--content {
+    h2 {
+        margin-block-start: 2em;
+        font-size: calc(3.75rem / 2); //30px
+
+        &::before {
+            content: "#";
+            margin-inline-end: 0.3em;
+            font-family: var(--font-mono);
+            font-weight: 400;
+            color: var(--color-accent-light);
+        }
+    }
+
+    * + * {
+        margin-block-start: 1.2em;
+    }
+
+    :is(h2, h3, h4, h5, h6) + * {
+        margin-block-start: 0.6em;
+    }
+
+    :is(h3, h4, h5, h6) {
+        margin-block-start: 1.6em;
+    }
+
+    :is(h4, h5, h6) {
+        color: var(--color-iron-dark);
+    }
+
+    h3 {
+        font-size: var(--text-large);
+        color: var(--color-iron-darker);
+    }
+
+    h4 {
+        font-size: var(--text-medium);
+    }
+
+    h5 {
+        font-size: var(--text-normal);
+    }
+
+    h6 {
+        font-size: var(--text-small);
+    }
+
+    // ockquote>
+    // #
+    // # where the CSS class name suffix may be `note`, `tip`, `important`, `warning`, or `caution`, depending on the alert type.    $alerts: ();
+
+    $alert-color: (
+        "note": "lavander",
+        "tip": "emerald",
+        "important": "fuchsia",
+        "warning": "amber",
+        "caution": "coral",
+    );
+
+    $alert-icon: (
+        "note": "info-circle",
+        "tip": "bulb",
+        "important": "alert-triangle",
+        "warning": "alert-triangle",
+        "caution": "alert-hexagon",
+    );
+
+    blockquote {
+        --blockquote-font-size: var(--text-medium);
+        padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+        border: 1.5px dashed var(--blockquote-color, var(--color-accent-light));
+        border-radius: var(--typical-radius);
+        font-family: var(--font-header);
+        font-size: var(--blockquote-font-size);
+        font-weight: 600;
+        color: var(--blockquote-color, var(--color-iron-darker));
+        background: var(--blockquote-bg, transparent);
+
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: calc(var(--spacing) * 3);
+
+        > * {
+            grid-column: 2;
+            margin: 0;
+        }
+
+        + pre {
+            border-top-left-radius: 0;
+            margin-block-start: 0;
+        }
+
+        &:has(+ pre):not([class*="markdown-alert-"]) {
+            --blockquote-font-size: var(--text-small);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            display: inline-block;
+            padding: calc(var(--spacing) * 0.8) calc(var(--spacing) * 3);
+            border-top-left-radius: calc(var(--typical-radius) - 3px);
+            border-top-right-radius: calc(var(--typical-radius) - 3px);
+            border-color: #24273a;
+            border-style: solid;
+            border-inline-style: dashed;
+            border-width: 3px;
+            border-block-end: 0;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    @each $type, $color in $alert-color {
+        .markdown-alert-#{$type} {
+            --blockquote-bg: var(--color-#{$color}-lightest);
+            --blockquote-color: var(--color-#{$color}-darker);
+            @media (prefers-color-scheme: dark) {
+                --blockquote-bg: oklch(var(--lch-#{$color}-darker) / 0.35);
+                --blockquote-color: var(--color-#{$color}-lighter);
+            }
+        }
+    }
+
+    @each $type, $icon in $alert-icon {
+        .markdown-alert-#{$type}::before {
+            content: $icon;
+            font-family: var(--font-icons);
+            font-size: var(--symbol-size, 1.5rem);
+            grid-column: 1;
+            grid-row: 1;
+            // hack!!! it literally uses the font size and multiplies the body line height to
+            // make itself always on the top of the callout bubble when there's a lot of text.
+            // when there's just a line of text, it just centers it self instead of making a ugly
+            // looking icon badly positioned at the top of the bubble.
+            // its literally making itself be the same height as a line of text.
+            line-height: calc(var(--blockquote-font-size) * 1.65);
+            font-feature-settings: "liga";
+            pointer-events: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    }
+
+    pre {
+        border-radius: var(--typical-radius);
+        padding: calc(var(--spacing) * 4);
+        font-family: var(--font-mono);
+        overflow-x: auto;
+        font-size: var(--text-normal);
+    }
+
+    figcaption {
+        margin-block-start: calc(var(--spacing) * 2);
+        text-align: center;
+        font-size: var(--text-small);
+        color: var(--color-iron-dark);
+        font-style: italic;
+    }
+
+    img {
+        margin-inline: auto;
+        border-radius: var(--typical-radius);
+        border: 1.5px solid oklch(var(--lch-iron-darker) / 0.1);
+    }
+
+    code:not(pre code) {
+        background: oklch(var(--lch-iron-darker) / 0.1);
+        font-size: var(--text-small);
+        padding: calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);
+        border-radius: calc(var(--typical-radius) / 2);
+    }
+
+    hr {
+        border: 0;
+        border-top: 4px;
+        border-color: var(--color-iron-lighter);
+        border-style: dashed;
     }
 }
