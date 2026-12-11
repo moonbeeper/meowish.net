@@ -1,3 +1,4 @@
+@use "sass:math";
 // duplicate of projects--head
 .post--head {
     margin-block-end: calc(var(--spacing) * 8);
@@ -154,21 +155,24 @@
         margin-block-start: 2em;
         font-size: calc(3.75rem / 2); //30px
 
-        &::before {
-            content: "#";
-            margin-inline-end: 0.3em;
-            font-family: var(--font-mono);
-            font-weight: 400;
-            color: var(--color-accent-light);
-        }
+        // &::before {
+        //     content: "#";
+        //     margin-inline-end: 0.3em;
+        //     font-family: var(--font-mono);
+        //     font-weight: 400;
+        //     color: var(--color-accent-light);
+        // }
     }
 
     * + * {
         margin-block-start: 1.2em;
     }
 
-    :is(h2, h3, h4, h5, h6) + * {
-        margin-block-start: 0.6em;
+    :is(h2, h3, h4, h5, h6) {
+        --a-color: var(--color-iron-darkest);
+        + * {
+            margin-block-start: 0.6em;
+        }
     }
 
     :is(h3, h4, h5, h6) {
@@ -196,11 +200,29 @@
         font-size: var(--text-small);
     }
 
+    $headerHashtag: (
+        h2: "#",
+        h3: "##",
+        h4: "###",
+        h5: "####",
+        h6: "#####",
+    );
+
+    @each $h, $hash in $headerHashtag {
+        #{$h}::before {
+            content: "#{$hash}";
+            margin-inline-end: 0.3em;
+            font-family: var(--font-mono);
+            font-weight: 400;
+            color: var(--color-accent-light);
+        }
+    }
+
     // ockquote>
     // #
     // # where the CSS class name suffix may be `note`, `tip`, `important`, `warning`, or `caution`, depending on the alert type.    $alerts: ();
 
-    $alert-color: (
+    $alertColor: (
         "note": "lavander",
         "tip": "emerald",
         "important": "fuchsia",
@@ -208,7 +230,7 @@
         "caution": "coral",
     );
 
-    $alert-icon: (
+    $alertIcon: (
         "note": "info-circle",
         "tip": "bulb",
         "important": "alert-triangle",
@@ -259,7 +281,7 @@
         }
     }
 
-    @each $type, $color in $alert-color {
+    @each $type, $color in $alertColor {
         .markdown-alert-#{$type} {
             --blockquote-bg: var(--color-#{$color}-lightest);
             --blockquote-color: var(--color-#{$color}-darker);
@@ -270,7 +292,25 @@
         }
     }
 
-    @each $type, $icon in $alert-icon {
+    $maxIconsRotated: 64;
+
+    @for $i from 1 through $maxIconsRotated {
+        $deg: math.random() * 4 + 3;
+
+        $numbah: math.random(
+            $limit: 2,
+        );
+
+        @if $numbah == 1 {
+            $deg: $deg * -1;
+        }
+
+        blockquote:nth-of-type(#{$maxIconsRotated}n + #{$i}) {
+            --rotation: #{$deg}deg;
+        }
+    }
+
+    @each $type, $icon in $alertIcon {
         .markdown-alert-#{$type}::before {
             content: $icon;
             font-family: var(--font-icons);
@@ -288,6 +328,7 @@
             -webkit-user-select: none;
             -ms-user-select: none;
             user-select: none;
+            rotate: var(--rotation, 0deg);
         }
     }
 
