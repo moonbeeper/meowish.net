@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    {% set oh_noes_dark = resize_image(path = '/static/images/oh_noes_dark.png', width = 256, height = 256, format = 'webp') %}
+    {% set oh_noes_white = resize_image(path = '/static/images/oh_noes_white.png', width = 256, height = 256, format = 'webp') %}
+
+    <div class="oh-noes">
+        <div class="content">
+            <picture>
+                <source srcset="{{ oh_noes_dark.url }}" media="(prefers-color-scheme: dark)" />
+                <img src="{{ oh_noes_white.url }}" alt="oh noes question mark" />
+            </picture>
+            <h1>oh noes, 404</h1>
+            <p class="borked">this page doesn't exist. maybe it never did.. or maybe i've borked it.</p>
+        </div>
+    </div>
+
+{% endblock content %}

@@ -21,5 +21,10 @@
         img {
             margin-inline: auto;
         }
+
+        h1 {
+            font-size: var(--text-large);
+            margin-block-end: calc(var(--spacing) * 2);
+        }
     }
 }
