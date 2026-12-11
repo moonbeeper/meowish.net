@@ -8,6 +8,8 @@
 {% endblock header %}
 
 {% block content %}
+    {% set links = page.extra.links or [] %}
+
     {% set section = get_section(path = "blog/_index.md") %}
     {% set projectPosts = [] %}
     {% for post in section.pages %}
@@ -40,9 +42,21 @@
             {% if postCount > 0 %}
                 <a href="{{ get_url(path='project/' ~ page.title | slugify ~ '/rss.xml') }}"><span class="symbol">rss</span><span class="name">rss</span></a>
             {% endif %}
+
+            {% if links %}
+                {% for link in links %}
+                    <a {% if link.url %} href="{{ link.url }}" {% endif %}>
+                        {% if link.symbol %}
+                            <span class="symbol">{{ link.symbol }}</span>
+                        {% endif %}
+                        <span class="name">{{ link.name }}</span>
+                    </a>
+                {% endfor %}
+            {% endif %}
+            <!--
             {% if page.extra.repository_url %}
                 <a href="{{ page.extra.repository_url }}"><span class="symbol">brand-github</span><span class="name">source</span></a>
-            {% endif %}
+            {% endif %}-->
         </div>
     </header>
     <h2 class="section--title">posts</h2>
@@ -52,12 +66,12 @@
     {% endfor %}
 
     {% if postCount == 0 %}
-        <div class="no-posts">
+        <!--<div class="no-posts">
             <div class="content">
                 <span>?</span>
                 <p>project <span class="project-title">{{ page.title }}</span> has no posts yet. Check back latah!</p>
             </div>
-        </div>
+        </div>-->
 
         {{ <ohNoes what={page.title} category="project"/> }}
 

@@ -4,7 +4,10 @@ date = 2019-11-25
 include_in_feeds = false
 
 [extra]
-repository_url = "mama"
+[[extra.links]]
+name = "source"
+symbol = "brand-github"
+url = "mama"
 # idk what to add more?
 +++
 

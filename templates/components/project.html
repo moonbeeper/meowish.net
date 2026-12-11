@@ -1,4 +1,5 @@
 {% component project(@element, @blog_pages) %}
+    {% set links = element.extra.links or [] %}
     {% set latest_post = false %}
     {% set post_count = 0 %}
 
@@ -22,8 +23,15 @@
         <div class="description">{{ element.summary | safe }}</div>
         <div class="project--links">
             <a href="#"><span class="symbol">notebook</span><span class="name">{{ post_count }} blog{{ post_count | pluralize }}</span></a>
-            {% if element.extra.repository_url %}
-                <a href="{{ element.extra.repository_url }}"><span class="symbol">brand-github</span><span class="name">source</span></a>
+            {% if links %}
+                {% for link in links %}
+                    <a {% if link.url %} href="{{ link.url }}" {% endif %}>
+                        {% if link.symbol %}
+                            <span class="symbol">{{ link.symbol }}</span>
+                        {% endif %}
+                        <span class="name">{{ link.name }}</span>
+                    </a>
+                {% endfor %}
             {% endif %}
         </div>
         {% if latest_post %}
